@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* Brand colors: change these to re-skin the whole site. */
+@theme {
+  --color-brand: #0e9f9a;
+  --color-brand-dark: #0a7a76;
+  --color-brand-soft: #e7f7f6;
+  --color-ink: #0f2a3d;
+  --color-muted: #5b6b7a;
+  --color-line: #e3eaef;
+  --color-surface: #f6fafb;
+  --color-star: #f5b301;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Reusable building blocks (Tailwind v4 custom utilities). */
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 150ms;
+}
+
+@utility btn-primary {
+  @apply btn bg-brand text-white shadow-sm hover:bg-brand-dark;
+}
+
+@utility btn-outline {
+  @apply btn border border-line bg-white text-ink hover:border-brand hover:text-brand;
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.18em] text-brand uppercase;
+}
+
+@utility field {
+  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-ink antialiased;
+}
