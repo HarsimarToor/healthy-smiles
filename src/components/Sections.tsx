@@ -49,11 +49,35 @@ export function BookingCTA() {
   );
 }
 
+/**
+ * Simmerly Web logo, used for the "built by" credit.
+ * tone="light" is the cream logo for dark backgrounds, tone="dark" the ink logo for light ones.
+ * Links to the agency site once site.agency.url is set.
+ */
+export function AgencyCredit({ tone, className = "h-4" }: { tone: "light" | "dark"; className?: string }) {
+  const logo = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={tone === "light" ? "/brand/simmerly-web-light.webp" : "/brand/simmerly-web-dark.webp"}
+      alt={site.agency.name}
+      width={335}
+      height={64}
+      className={`inline-block w-auto align-middle ${className}`}
+    />
+  );
+  if (!site.agency.url) return logo;
+  return (
+    <a href={site.agency.url} target="_blank" rel="noopener" className="inline-flex align-middle">
+      {logo}
+    </a>
+  );
+}
+
 export function DemoRibbon() {
   if (!site.isDemo) return null;
   return (
     <div className="bg-ink py-2 text-center text-xs text-white/80">
-      This is a demo website for a fictional clinic, built by <span className="font-semibold text-white">Simmerly</span>.
+      This is a demo website for a fictional clinic, built by <AgencyCredit tone="light" className="ml-0.5 h-3.5" />
     </div>
   );
 }
