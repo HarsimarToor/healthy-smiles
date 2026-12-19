@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FaFacebook, FaInstagram, FaFacebookMessenger, FaLocationDot, FaPhone, FaEnvelope } from "react-icons/fa6";
 import { nav, site } from "@/config/site";
+import { AgencyCredit } from "./Sections";
 
 export default function Footer() {
   return (
@@ -67,7 +68,11 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col gap-2 py-5 text-xs text-white/50 sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} {site.fullName}. All rights reserved.</p>
-          {site.isDemo && <p>Demo website by Simmerly. Fictional clinic for portfolio purposes.</p>}
+          {site.isDemo && (
+            <p className="flex flex-wrap items-center gap-1.5">
+              Demo website by <AgencyCredit tone="light" className="h-3.5" /> · Fictional clinic for portfolio purposes.
+            </p>
+          )}
         </div>
       </div>
     </footer>
