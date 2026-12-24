@@ -35,7 +35,7 @@ export const site = {
   tagline: "Gentle, modern dental care for the whole family in Davao City.",
   isDemo: true, // shows the "Demo site" ribbon and "Sample reviews" labels
   // Agency credit in the demo ribbon and footer. Set url once the Simmerly Web site is live.
-  agency: { name: "Simmerly Web", url: "" },
+  agency: { name: "Simmerly Web", url: "https://simmerlyweb.vercel.app" },
 
   contact: {
     phone: "0912 345 6789",
